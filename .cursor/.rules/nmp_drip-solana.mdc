@@ -1,0 +1,15 @@
+---
+alwaysApply: true
+---
+
+# Github
+
+After every feature make sure to create a new branch for that feature... also file a pull request into the main branch.
+
+# Ethereum
+
+Always check the official Ethereum developer docs here for reference: https://ethereum.org/developers/docs/
+
+# Arbitrum
+
+Always check the official Arbitrum docs here for reference: https://docs.arbitrum.io/

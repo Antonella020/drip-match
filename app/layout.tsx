@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
+import "@rainbow-me/rainbowkit/styles.css";
 import "./globals.css";
 import { Providers } from "./components/providers";
 
@@ -15,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Solana dApp Starter",
-  description: "A minimal Next.js starter powered by @solana/kit",
+  title: "DRiP Match",
+  description: "Creator recommendations on Arbitrum — wagmi, RainbowKit, and on-chain subscriptions",
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",

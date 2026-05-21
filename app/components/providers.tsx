@@ -3,19 +3,15 @@
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "sonner";
 import { PropsWithChildren } from "react";
-import { ClusterProvider } from "./cluster-context";
-import { WalletProvider } from "../lib/wallet/context";
-import { SolanaClientProvider } from "../lib/solana-client-context";
+import { Web3Provider } from "../lib/wagmi/provider";
 
 export function Providers({ children }: PropsWithChildren) {
   return (
     <ThemeProvider attribute="class" defaultTheme="dark">
-      <ClusterProvider>
-        <SolanaClientProvider>
-          <WalletProvider>{children}</WalletProvider>
-        </SolanaClientProvider>
+      <Web3Provider>
+        {children}
         <Toaster position="bottom-right" richColors />
-      </ClusterProvider>
+      </Web3Provider>
     </ThemeProvider>
   );
 }

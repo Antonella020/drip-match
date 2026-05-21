@@ -40,9 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# anchor build artifacts
-/anchor/.anchor/
-/anchor/target/
-
-# solana local validator
-test-ledger/
+# hardhat
+/cache
+/artifacts
+/typechain-types
+/dist-hardhat

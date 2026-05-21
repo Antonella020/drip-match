@@ -1,22 +1,31 @@
-import type { ClusterMoniker } from "./solana-client";
+import { arbitrum, arbitrumSepolia } from "wagmi/chains";
 
-export function getExplorerUrl(path: string, cluster: ClusterMoniker): string {
-  const base = "https://explorer.solana.com";
-  const url = new URL(path, base);
+export type NetworkId = "arbitrum-sepolia" | "arbitrum";
 
-  if (cluster !== "mainnet") {
-    if (cluster === "localnet") {
-      url.searchParams.set("cluster", "custom");
-      url.searchParams.set("customUrl", "http://localhost:8899");
-    } else {
-      url.searchParams.set("cluster", cluster);
-    }
-  }
-
-  return url.toString();
+export function getActiveNetwork(): NetworkId {
+  return process.env.NEXT_PUBLIC_NETWORK === "arbitrum" ||
+    process.env.NEXT_PUBLIC_NETWORK === "arbitrum-one"
+    ? "arbitrum"
+    : "arbitrum-sepolia";
 }
 
-export function ellipsify(str: string, chars = 4): string {
-  if (str.length <= chars * 2 + 3) return str;
-  return `${str.slice(0, chars)}...${str.slice(-chars)}`;
+export function getExplorerBaseUrl(network?: NetworkId): string {
+  const net = network ?? getActiveNetwork();
+  return net === "arbitrum"
+    ? "https://arbiscan.io"
+    : "https://sepolia.arbiscan.io";
+}
+
+export function getExplorerUrl(path: string, chainId?: number): string {
+  const base =
+    chainId === arbitrum.id
+      ? getExplorerBaseUrl("arbitrum")
+      : getExplorerBaseUrl("arbitrum-sepolia");
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return `${base}${normalized}`;
+}
+
+export function ellipsify(str = "", len = 4): string {
+  if (str.length <= len * 2) return str;
+  return `${str.slice(0, len)}..${str.slice(-len)}`;
 }
